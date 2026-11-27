@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>commands — need</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <span class="name">need</span>
+      <span class="slogan">what you need</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">dashboard</a></li>
+      <li><a href="commands.html" class="active">commands</a></li>
+      <li><a href="docs.html">docs</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1>commands</h1>
+      <p>groups are accessed via the parent command. use <code>,help &lt;group&gt;</code> or <code>,help &lt;group&gt; &lt;sub&gt;</code> in discord for live details. prefix defaults to <code>,</code>.</p>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="filter commands..." autocomplete="off" />
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">all</button>
+      <button class="filter-btn" data-cat="Moderation">moderation</button>
+      <button class="filter-btn" data-cat="Servers">servers</button>
+      <button class="filter-btn" data-cat="Utility">utility</button>
+      <button class="filter-btn" data-cat="Voice">voice</button>
+      <button class="filter-btn" data-cat="Health">health</button>
+      <button class="filter-btn" data-cat="Misc">misc</button>
+      <button class="filter-btn" data-cat="Logging">logging</button>
+      <button class="filter-btn" data-cat="Configuration">config</button>
+      <button class="filter-btn" data-cat="Information">info</button>
+      <button class="filter-btn" data-cat="Bot">bot</button>
+      <button class="filter-btn" data-cat="single">singles</button>
+    </div>
+
+    <!-- groups -->
+    <div id="cmd-list">
+
+      <!-- afk -->
+      <div class="cmd-group open" data-cat="Misc" data-name="afk">
+        <div class="cmd-group-header">
+          <h2>afk <span class="aliases">group</span></h2>
+          <span class="cat">Misc</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,afk [message]</div>
+            <div class="cmd-desc">set an afk status for when you are mentioned.</div>
+            <div class="cmd-meta"><code>example: ,afk sleeping...</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,afk mentions</div>
+            <div class="cmd-desc">show mentions received while afk.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- autorole -->
+      <div class="cmd-group" data-cat="Servers" data-name="autorole ar">
+        <div class="cmd-group-header">
+          <h2>autorole <span class="aliases">ar</span></h2>
+          <span class="cat">Servers</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,autorole &lt;add|remove|list&gt;</div>
+            <div class="cmd-desc">configure roles automatically assigned to new members.</div>
+            <div class="cmd-meta"><code>example: ,autorole add @Members</code> <span class="perm">administrator</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,autorole add &lt;role&gt;</div>
+            <div class="cmd-desc">add a role to autorole list.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,autorole list</div>
+            <div class="cmd-desc">list all autoroles for this server.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,autorole remove &lt;role&gt;</div>
+            <div class="cmd-desc">remove a role from autorole list.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- boosterrole -->
+      <div class="cmd-group" data-cat="Servers" data-name="boosterrole boostrole br">
+        <div class="cmd-group-header">
+          <h2>boosterrole <span class="aliases">boostrole · br</span></h2>
+          <span class="cat">Servers</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,boosterrole</div>
+            <div class="cmd-desc">manage booster roles (admins enable/disable, boosters create &amp; edit).</div>
+            <div class="cmd-meta"><code>example: ,br create</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br award &lt;role&gt;</div>
+            <div class="cmd-desc">set a reward role given when members boost the server.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br base &lt;role&gt;</div>
+            <div class="cmd-desc">set the base role under which all booster roles will be placed. aliases: baseid</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br color &lt;hex&gt; [hex2]</div>
+            <div class="cmd-desc">update your booster role color (optionally gradient if enabled). aliases: colour</div>
+            <div class="cmd-meta"><code>example: ,br color ff0000 00ff00</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br create</div>
+            <div class="cmd-desc">create your booster role with your username as the name.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br disable</div>
+            <div class="cmd-desc">disable booster roles (admin only).</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br enable</div>
+            <div class="cmd-desc">enable booster roles (admin only, requires premium tier 2).</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br filter &lt;word|list&gt;</div>
+            <div class="cmd-desc">blacklist words for booster role names.</div>
+            <div class="cmd-meta"><code>example: ,br filter Moderator</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br gradient enable/disable</div>
+            <div class="cmd-desc">enable or disable gradient booster roles (admin only).</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br icon &lt;emoji | emoji_id | remove&gt;</div>
+            <div class="cmd-desc">update your booster role icon.</div>
+            <div class="cmd-meta"><code>example: ,br icon 🐥 | remove</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br limit &lt;0-250&gt;</div>
+            <div class="cmd-desc">set a limit for booster roles in this server.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br list</div>
+            <div class="cmd-desc">view all booster roles in this server. aliases: view</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br name &lt;name&gt;</div>
+            <div class="cmd-desc">update your booster role name. aliases: rename</div>
+            <div class="cmd-meta"><code>example: ,br name The Joker</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br random</div>
+            <div class="cmd-desc">create or update your booster role with a random color. aliases: randomhex</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br remove</div>
+            <div class="cmd-desc">remove your custom booster role. aliases: delete · del</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,br share &lt;member&gt;</div>
+            <div class="cmd-desc">share your booster role with another member.</div>
+            <div class="cmd-meta"><code>example: ,br share jonathan</code></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- customize -->
+      <div class="cmd-group" data-cat="Utility" data-name="customize customise edit bot">
+        <div class="cmd-group-header">
+          <h2>customize <span class="aliases">customise · edit · bot</span></h2>
+          <span class="cat">Utility</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,customize</div>
+            <div class="cmd-desc">customize the bot’s appearance in this server (nickname, avatar, banner, bio). premium feature.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,customize avatar &lt;url | attach&gt;</div>
+            <div class="cmd-desc">change the bot's avatar in this server. aliases: pfp</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,customize banner &lt;url | attach&gt;</div>
+            <div class="cmd-desc">change the bot's profile banner.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,customize bio &lt;text&gt;</div>
+            <div class="cmd-desc">set or clear the bot's bio text. aliases: about · desc</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,customize nick &lt;nickname&gt;</div>
+            <div class="cmd-desc">change the bot’s nickname in this server. aliases: nickname</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- disable -->
+      <div class="cmd-group" data-cat="Moderation" data-name="disable disabled cmddisable">
+        <div class="cmd-group-header">
+          <h2>disable <span class="aliases">disabled · cmddisable</span></h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,disable [args]</div>
+            <div class="cmd-desc">manage disabled commands per server (add/remove/list/reset).</div>
+            <div class="cmd-meta"><code>example: ,disable add ban #general</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,disable add &lt;cmd&gt; [#channel]</div>
+            <div class="cmd-desc">disable a command in the entire server or a specific channel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,disable list</div>
+            <div class="cmd-desc">show a list of disabled commands in this server.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,disable remove &lt;cmd&gt; [#channel]</div>
+            <div class="cmd-desc">re-enable a previously disabled command.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,disable reset</div>
+            <div class="cmd-desc">reset all disabled commands for the server.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- color / embedcolors -->
+      <div class="cmd-group" data-cat="Utility" data-name="color colour">
+        <div class="cmd-group-header">
+          <h2>color <span class="aliases">colour</span></h2>
+          <span class="cat">Utility</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,color [subcommand]</div>
+            <div class="cmd-desc">view or manage the bot's embed color for this server. premium feature.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,color set &lt;#hex&gt;</div>
+            <div class="cmd-desc">set a custom embed color. aliases: change · update</div>
+            <div class="cmd-meta"><code>example: ,color set #7289da</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,color reset</div>
+            <div class="cmd-desc">reset the embed color to default. aliases: clear · delete · default</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- invitetracker -->
+      <div class="cmd-group" data-cat="Utility" data-name="invitetracker it invite">
+        <div class="cmd-group-header">
+          <h2>invitetracker <span class="aliases">it · invite</span></h2>
+          <span class="cat">Utility</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,invitetracker</div>
+            <div class="cmd-desc">manage the invite tracker system.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,it info [user]</div>
+            <div class="cmd-desc">show how many users someone has invited. aliases: stats · invites</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,it preview</div>
+            <div class="cmd-desc">preview the current invite join message template. aliases: show</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,it reset</div>
+            <div class="cmd-desc">reset invite tracker data for this server. aliases: clear</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,it setlog &lt;#channel&gt;</div>
+            <div class="cmd-desc">set the invite tracker log channel. aliases: log · setchannel</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,it template &lt;message&gt;</div>
+            <div class="cmd-desc">set a custom message template for invite logs. aliases: message · msg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- logs -->
+      <div class="cmd-group" data-cat="Logging" data-name="logs">
+        <div class="cmd-group-header">
+          <h2>logs</h2>
+          <span class="cat">Logging</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,logs [args]</div>
+            <div class="cmd-desc">manage server logging.</div>
+            <div class="cmd-meta"><code>example: ,logs add #logs message</code> <span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,logs add &lt;#channel&gt; [event]</div>
+            <div class="cmd-desc">enable logging for an event (or all if no event).</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,logs ignore &lt;member|channel&gt;</div>
+            <div class="cmd-desc">toggle ignore status for a member or channel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,logs list</div>
+            <div class="cmd-desc">view all logging channels and their events.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,logs remove &lt;#channel&gt; [event]</div>
+            <div class="cmd-desc">remove events from a logging channel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,logs set &lt;#channel&gt;</div>
+            <div class="cmd-desc">set logging channel.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- nick -->
+      <div class="cmd-group" data-cat="Misc" data-name="nick">
+        <div class="cmd-group-header">
+          <h2>nick</h2>
+          <span class="cat">Misc</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,nick &lt;@user&gt; [nickname]</div>
+            <div class="cmd-desc">change a user's nickname or manage nickname rules.</div>
+            <div class="cmd-meta"><span class="perm">manage nicknames</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,nick force &lt;@user&gt; &lt;nickname&gt;</div>
+            <div class="cmd-desc">force a user to have a specific nickname.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,nick unforce &lt;@user&gt;</div>
+            <div class="cmd-desc">remove a user's forced nickname.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- prefix -->
+      <div class="cmd-group" id="prefix" data-cat="Utility" data-name="prefix">
+        <div class="cmd-group-header">
+          <h2>prefix</h2>
+          <span class="cat">Utility</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,prefix</div>
+            <div class="cmd-desc">view or manage prefix settings.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,prefix set &lt;new_prefix&gt;</div>
+            <div class="cmd-desc">set a custom prefix for this server.</div>
+            <div class="cmd-meta"><code>example: ,prefix set !</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,prefix reset</div>
+            <div class="cmd-desc">reset this server's prefix to the default. aliases: delete · del · clear</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- role -->
+      <div class="cmd-group" data-cat="Moderation" data-name="role roles r">
+        <div class="cmd-group-header">
+          <h2>role <span class="aliases">roles · r</span></h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,role</div>
+            <div class="cmd-desc">manage server roles or assign roles to members.</div>
+            <div class="cmd-meta"><span class="perm">manage roles</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role color &lt;@role&gt; &lt;#hex1&gt; [#hex2]</div>
+            <div class="cmd-desc">change a role’s color (supports gradients if enabled).</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role hoist &lt;@role&gt; &lt;true|false&gt;</div>
+            <div class="cmd-desc">toggle whether a role is displayed separately.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role icon &lt;@role&gt; &lt;emoji|url|remove&gt;</div>
+            <div class="cmd-desc">set or remove a role’s icon.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role mentionable &lt;@role&gt; &lt;true|false&gt;</div>
+            <div class="cmd-desc">toggle whether a role is mentionable.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role name &lt;@role&gt; &lt;name&gt;</div>
+            <div class="cmd-desc">rename a role.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,role permissions &lt;@role&gt; &lt;add|remove&gt; &lt;perm&gt;</div>
+            <div class="cmd-desc">add or remove permissions from a role.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- sober -->
+      <div class="cmd-group" data-cat="Health" data-name="sober">
+        <div class="cmd-group-header">
+          <h2>sober</h2>
+          <span class="cat">Health</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,sober</div>
+            <div class="cmd-desc">track sobriety progress and pledges.</div>
+            <div class="cmd-meta"><code>example: ,sober start smoking</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,sober start [habit]</div>
+            <div class="cmd-desc">set your sober start date and habit.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,sober status [public|private]</div>
+            <div class="cmd-desc">check your sobriety progress or show it off.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,sober pledge [message]</div>
+            <div class="cmd-desc">make your daily pledge.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,sober reason [message]</div>
+            <div class="cmd-desc">add a reason to stay sober.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,sober relapse</div>
+            <div class="cmd-desc">record a relapse and reset your streak.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- voicecontrol -->
+      <div class="cmd-group" data-cat="Voice" data-name="voicecontrol vc voice">
+        <div class="cmd-group-header">
+          <h2>voicecontrol <span class="aliases">vc · voice</span></h2>
+          <span class="cat">Voice</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,voicecontrol [args]</div>
+            <div class="cmd-desc">manage your personal voicecontrol settings.</div>
+            <div class="cmd-meta"><code>example: ,vc lock</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc setup</div>
+            <div class="cmd-desc">setup voicecontrol server configuration.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc destroy</div>
+            <div class="cmd-desc">disable the voicecontrol system.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc lock</div>
+            <div class="cmd-desc">locks your personal voice channel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc unlock</div>
+            <div class="cmd-desc">unlocks your personal voice channel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc name &lt;new_name&gt;</div>
+            <div class="cmd-desc">rename your voice channel. aliases: rename</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc permit &lt;user&gt;</div>
+            <div class="cmd-desc">allow a specific member to join. aliases: allow · approve</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc reject &lt;user&gt;</div>
+            <div class="cmd-desc">reject a specific member from joining. aliases: remove · deny</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc claim</div>
+            <div class="cmd-desc">claim ownership of a personal voice channel if the owner left.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc category &lt;#category&gt;</div>
+            <div class="cmd-desc">redirect voice channels to custom category.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,vc default interface</div>
+            <div class="cmd-desc">toggle or set the interface auto-send for new voice channels.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- warn -->
+      <div class="cmd-group" data-cat="Moderation" data-name="warn w">
+        <div class="cmd-group-header">
+          <h2>warn <span class="aliases">w</span></h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,warn &lt;@user&gt; [reason]</div>
+            <div class="cmd-desc">manage user warnings (add/list/clear).</div>
+            <div class="cmd-meta"><code>example: ,warn @user Spamming</code> <span class="perm">moderate members</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,warn list &lt;@user&gt;</div>
+            <div class="cmd-desc">list warnings of a user.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,warn clear &lt;@user&gt; [all|number]</div>
+            <div class="cmd-desc">clear warnings from a user. aliases: remove</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,warn embedset</div>
+            <div class="cmd-desc">set a stored embed for warn notifications.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- welcome -->
+      <div class="cmd-group" data-cat="Configuration" data-name="welcome wlc">
+        <div class="cmd-group-header">
+          <h2>welcome <span class="aliases">wlc</span></h2>
+          <span class="cat">Configuration</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,welcome &lt;set|disable&gt;</div>
+            <div class="cmd-desc">manage welcome messages (set, disable).</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,welcome set &lt;#channel&gt; &lt;message|embed&gt; &lt;content&gt;</div>
+            <div class="cmd-desc">set the server’s welcome message and/or embed.</div>
+            <div class="cmd-meta"><code>example: ,welcome set #general message Welcome {user} to {guild.name}!</code></div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">,welcome disable</div>
+            <div class="cmd-desc">disable the server's welcome message.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- singles header -->
+      <p class="section-title" style="margin-top: 2.5rem;" data-cat="single">single commands</p>
+
+      <div class="cmd-group open" data-cat="single Moderation" data-name="ban">
+        <div class="cmd-group-header">
+          <h2>ban</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,ban &lt;@user&gt; [reason]</div>
+            <div class="cmd-desc">ban a member from the server.</div>
+            <div class="cmd-meta"><code>example: ,ban @user Spamming</code> <span class="perm">ban members</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Config" data-name="clearsnipe cs clear">
+        <div class="cmd-group-header">
+          <h2>clearsnipe <span class="aliases">cs · clear</span></h2>
+          <span class="cat">Config</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,clearsnipe</div>
+            <div class="cmd-desc">clear all deleted messages stored for this channel.</div>
+            <div class="cmd-meta"><span class="perm">manage messages</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Configuration" data-name="embedpreview showembed embedtest ep">
+        <div class="cmd-group-header">
+          <h2>embedpreview <span class="aliases">showembed · embedtest · ep</span></h2>
+          <span class="cat">Configuration</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,embedpreview &lt;name&gt;</div>
+            <div class="cmd-desc">preview a stored embed.</div>
+            <div class="cmd-meta"><span class="perm">manage guild</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Configuration" data-name="embedstore addembed saveembed es">
+        <div class="cmd-group-header">
+          <h2>embedstore <span class="aliases">addembed · saveembed · es</span></h2>
+          <span class="cat">Configuration</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,embedstore &lt;name&gt; &lt;markdown&gt;</div>
+            <div class="cmd-desc">store a custom embed markdown template (same markdown as bleed-style).</div>
+            <div class="cmd-meta"><code>example: ,embedstore rules $v{title: Server Rules}$v{description: Be nice!}</code> <span class="perm">manage guild</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Information" data-name="help h">
+        <div class="cmd-group-header">
+          <h2>help <span class="aliases">h</span></h2>
+          <span class="cat">Information</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,help [command | group | group sub]</div>
+            <div class="cmd-desc">show help for a command, hub, or subcommand.</div>
+            <div class="cmd-meta"><code>example: ,help br · ,help br name</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="kick">
+        <div class="cmd-group-header">
+          <h2>kick</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,kick &lt;@user&gt; [reason]</div>
+            <div class="cmd-desc">kick a member from the server.</div>
+            <div class="cmd-meta"><span class="perm">kick members</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="lock">
+        <div class="cmd-group-header">
+          <h2>lock</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,lock [#channel]</div>
+            <div class="cmd-desc">lock a channel to prevent members from sending messages or connecting.</div>
+            <div class="cmd-meta"><span class="perm">manage channels</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="prune delete purge">
+        <div class="cmd-group-header">
+          <h2>prune <span class="aliases">delete · purge</span></h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,prune &lt;amount&gt;</div>
+            <div class="cmd-desc">bulk delete messages from a channel.</div>
+            <div class="cmd-meta"><code>example: ,prune 10</code> <span class="perm">manage messages</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Bot" data-name="report">
+        <div class="cmd-group-header">
+          <h2>report</h2>
+          <span class="cat">Bot</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,report</div>
+            <div class="cmd-desc">report command.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Information" data-name="serverinfo si">
+        <div class="cmd-group-header">
+          <h2>serverinfo <span class="aliases">si</span></h2>
+          <span class="cat">Information</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,serverinfo</div>
+            <div class="cmd-desc">displays information about this server.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Config" data-name="snipe s">
+        <div class="cmd-group-header">
+          <h2>snipe <span class="aliases">s</span></h2>
+          <span class="cat">Config</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,snipe [index]</div>
+            <div class="cmd-desc">show the last deleted message or a specific one in this channel.</div>
+            <div class="cmd-meta"><code>example: ,snipe 4</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="strip">
+        <div class="cmd-group-header">
+          <h2>strip</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,strip &lt;@user|id|name&gt;</div>
+            <div class="cmd-desc">remove all roles that have moderative permissions from a member.</div>
+            <div class="cmd-meta"><span class="perm">manage roles</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="timeout to">
+        <div class="cmd-group-header">
+          <h2>timeout <span class="aliases">to</span></h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,timeout &lt;@user&gt; &lt;duration&gt; [reason]</div>
+            <div class="cmd-desc">temporarily timeout (mute) a member.</div>
+            <div class="cmd-meta"><code>example: ,timeout @user 10m Spamming</code> <span class="perm">moderate members</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="unban">
+        <div class="cmd-group-header">
+          <h2>unban</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,unban &lt;@user|id|name&gt; [reason]</div>
+            <div class="cmd-desc">unban a previously banned user.</div>
+            <div class="cmd-meta"><span class="perm">ban members</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Moderation" data-name="unlock">
+        <div class="cmd-group-header">
+          <h2>unlock</h2>
+          <span class="cat">Moderation</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,unlock [#channel]</div>
+            <div class="cmd-desc">unlock a previously locked channel, restoring message or connection access.</div>
+            <div class="cmd-meta"><span class="perm">manage channels</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-group" data-cat="single Information" data-name="userinfo ui">
+        <div class="cmd-group-header">
+          <h2>userinfo <span class="aliases">ui</span></h2>
+          <span class="cat">Information</span>
+        </div>
+        <div class="cmd-group-body">
+          <div class="cmd-item">
+            <div class="cmd-name">,userinfo [user]</div>
+            <div class="cmd-desc">display yours or someone else's user information.</div>
+            <div class="cmd-meta"><code>example: ,userinfo @need</code></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    need · what you need · commands
+  </footer>
+
+  <script>
+    // toggle groups
+    document.querySelectorAll('.cmd-group-header').forEach(h => {
+      h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+    });
+
+    // filter + search
+    const search = document.getElementById('search');
+    const filters = document.getElementById('filters');
+    const groups = document.querySelectorAll('.cmd-group');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = search.value.toLowerCase().trim();
+      groups.forEach(g => {
+        const cat = g.dataset.cat || '';
+        const name = (g.dataset.name || '') + ' ' + g.textContent.toLowerCase();
+        const catMatch = activeCat === 'all' || cat.includes(activeCat);
+        const textMatch = !q || name.includes(q);
+        g.classList.toggle('hidden', !(catMatch && textMatch));
+        if (q && textMatch) g.classList.add('open');
+      });
+    }
+
+    filters.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyFilter();
+    });
+
+    search.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

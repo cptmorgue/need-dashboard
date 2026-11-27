@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>docs — need</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <span class="name">need</span>
+      <span class="slogan">what you need</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">dashboard</a></li>
+      <li><a href="commands.html">commands</a></li>
+      <li><a href="docs.html" class="active">docs</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1>docs</h1>
+      <p>embed markdown syntax, placeholders, and notes that help when something feels unclear.</p>
+    </header>
+
+    <nav class="docs-nav">
+      <a href="#embeds">embeds</a>
+      <a href="#placeholders">placeholders</a>
+      <a href="#colors">colors</a>
+      <a href="#buttons">buttons</a>
+      <a href="#examples">examples</a>
+      <a href="#groups">groups</a>
+      <a href="#tips">tips</a>
+    </nav>
+
+    <!-- embeds -->
+    <section class="doc-section" id="embeds">
+      <h2>embed markdown</h2>
+      <p>embeds are built with a simple <code>$v{key: value}</code> syntax (same style as bleed). sections are split on <code>$v</code>.</p>
+      <p>store them with <code>,embedstore &lt;name&gt; &lt;markdown&gt;</code> then preview with <code>,embedpreview &lt;name&gt;</code>. welcome, warn, and other systems also accept this format.</p>
+
+      <h3>supported keys</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>key</th>
+              <th>format</th>
+              <th>notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>title</code></td>
+              <td><code>$v{title: text}</code></td>
+              <td>embed title</td>
+            </tr>
+            <tr>
+              <td><code>description</code></td>
+              <td><code>$v{description: text}</code></td>
+              <td>main body. supports newlines via placeholders</td>
+            </tr>
+            <tr>
+              <td><code>url</code></td>
+              <td><code>$v{url: https://...}</code></td>
+              <td>makes the title a link. must start with http</td>
+            </tr>
+            <tr>
+              <td><code>color</code></td>
+              <td><code>$v{color: #hex}</code> or named</td>
+              <td>see color list below</td>
+            </tr>
+            <tr>
+              <td><code>timestamp</code></td>
+              <td><code>$v{timestamp: true}</code></td>
+              <td>adds current time as footer timestamp</td>
+            </tr>
+            <tr>
+              <td><code>footer</code></td>
+              <td><code>$v{footer: text && icon_url}</code></td>
+              <td>icon optional after <code>&&</code></td>
+            </tr>
+            <tr>
+              <td><code>author</code></td>
+              <td><code>$v{author: name && icon_url}</code></td>
+              <td>icon optional after <code>&&</code></td>
+            </tr>
+            <tr>
+              <td><code>image</code></td>
+              <td><code>$v{image: https://...png}</code></td>
+              <td>large image. jpg/png/gif/webp</td>
+            </tr>
+            <tr>
+              <td><code>thumbnail</code></td>
+              <td><code>$v{thumbnail: https://...}</code></td>
+              <td>small corner image</td>
+            </tr>
+            <tr>
+              <td><code>field</code></td>
+              <td><code>$v{field: name && value}</code></td>
+              <td>add multiple fields by repeating</td>
+            </tr>
+            <tr>
+              <td><code>button</code></td>
+              <td>see buttons section</td>
+              <td>builds action rows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>empty description is auto-filled with a space so the embed still renders if you only have fields/title.</p>
+    </section>
+
+    <!-- placeholders -->
+    <section class="doc-section" id="placeholders">
+      <h2>placeholders</h2>
+      <p>these are replaced at runtime when the embed or message is sent. available in welcome, invite templates, warn embeds, etc.</p>
+
+      <h3>user</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>token</th><th>resolves to</th></tr></thead>
+          <tbody>
+            <tr><td><code>{user}</code> / <code>{user.mention}</code></td><td>@mention</td></tr>
+            <tr><td><code>{user.id}</code></td><td>snowflake id</td></tr>
+            <tr><td><code>{user.name}</code></td><td>username</td></tr>
+            <tr><td><code>{user.tag}</code></td><td>username#discriminator (legacy style)</td></tr>
+            <tr><td><code>{user.avatar}</code></td><td>avatar url</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>guild / channel</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>token</th><th>resolves to</th></tr></thead>
+          <tbody>
+            <tr><td><code>{guild.name}</code></td><td>server name</td></tr>
+            <tr><td><code>{guild.id}</code></td><td>server id</td></tr>
+            <tr><td><code>{guild.memberCount}</code></td><td>member count</td></tr>
+            <tr><td><code>{channel.name}</code></td><td>channel name</td></tr>
+            <tr><td><code>{channel.id}</code></td><td>channel id</td></tr>
+            <tr><td><code>{channel.mention}</code></td><td>#channel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>time / reason / mod</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>token</th><th>resolves to</th></tr></thead>
+          <tbody>
+            <tr><td><code>{date.now}</code></td><td>local date/time (america/los_angeles)</td></tr>
+            <tr><td><code>{time.now}</code></td><td>local time only</td></tr>
+            <tr><td><code>{date.utc_now}</code></td><td>utc string</td></tr>
+            <tr><td><code>{date.utc_timestamp}</code></td><td>unix seconds</td></tr>
+            <tr><td><code>{nl}</code> / <code>{newline}</code></td><td>line break</td></tr>
+            <tr><td><code>{space}</code> / <code>{blank}</code></td><td>space character</td></tr>
+            <tr><td><code>{reason}</code></td><td>mod reason (or “no reason provided”)</td></tr>
+            <tr><td><code>{moderator}</code></td><td>moderator mention</td></tr>
+            <tr><td><code>{moderator.id}</code> / <code>.name</code> / <code>.tag</code> / <code>.avatar</code></td><td>moderator fields</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- colors -->
+    <section class="doc-section" id="colors">
+      <h2>named colors</h2>
+      <p>use either a hex (<code>#7289da</code> or <code>7289da</code>) or one of these names with <code>$v{color: name}</code>.</p>
+      <div class="pre-block">default · white · aqua · green · blue · yellow · purple
+luminous_vivid_pink · fuchsia · gold · orange · red · grey · navy
+dark_aqua · dark_green · dark_blue · dark_purple · dark_vivid_pink
+dark_gold · dark_orange · dark_red · dark_grey · darker_grey
+light_grey · dark_navy · blurple · greyple · dark_theme</div>
+    </section>
+
+    <!-- buttons -->
+    <section class="doc-section" id="buttons">
+      <h2>buttons</h2>
+      <p>buttons are defined inside a <code>$v{button: ...}</code> block using nested <code>{key: value}</code> pairs.</p>
+      <div class="pre-block">$v{button: {type: blurple} {label: Click me} {disabled: false}}</div>
+      <p>types map to discord styles:</p>
+      <ul>
+        <li><code>blurple</code> → primary</li>
+        <li><code>green</code> → success</li>
+        <li><code>grey</code> → secondary</li>
+        <li><code>red</code> → danger</li>
+        <li><code>link</code> → link (requires <code>{url: https://...}</code>)</li>
+      </ul>
+      <p>link buttons need a valid url. non-link buttons get a random custom id. multiple buttons go into one action row.</p>
+    </section>
+
+    <!-- examples -->
+    <section class="doc-section" id="examples">
+      <h2>examples</h2>
+
+      <h3>simple rules embed</h3>
+      <div class="pre-block">$v{title: Server Rules}
+$v{description: 1. Be respectful{nl}2. No spam{nl}3. Follow discord tos}
+$v{color: blurple}
+$v{footer: need · what you need}</div>
+
+      <h3>welcome-style with placeholders</h3>
+      <div class="pre-block">$v{title: Welcome {user.name}}
+$v{description: hey {user}, welcome to **{guild.name}**!{nl}you are member #{guild.memberCount}}
+$v{color: #c4a882}
+$v{thumbnail: {user.avatar}}
+$v{timestamp: true}</div>
+
+      <h3>field + button</h3>
+      <div class="pre-block">$v{title: Status}
+$v{field: Region && us-west}
+$v{field: Players && 42}
+$v{button: {type: link} {label: Website} {url: https://example.com}}
+$v{color: dark_theme}</div>
+
+      <h3>store it</h3>
+      <div class="pre-block">,embedstore rules $v{title: Server Rules}$v{description: Be nice!}$v{color: red}</div>
+      <p>then <code>,embedpreview rules</code> to check the result.</p>
+    </section>
+
+    <!-- groups -->
+    <section class="doc-section" id="groups">
+      <h2>command groups</h2>
+      <p>most features live under a parent command. you call the parent (or its alias) then the subcommand.</p>
+      <ul>
+        <li><code>,br color ff0000</code> — boosterrole color</li>
+        <li><code>,vc lock</code> — voicecontrol lock</li>
+        <li><code>,help br</code> — full boosterrole group help</li>
+        <li><code>,help br name</code> — only the name subcommand</li>
+      </ul>
+      <p>the parent itself often acts as a hub or runs a default action when no sub is given.</p>
+    </section>
+
+    <!-- tips -->
+    <section class="doc-section" id="tips">
+      <h2>tips &amp; gotchas</h2>
+      <ul>
+        <li>default prefix is <code>,</code>. change it with <code>,prefix set</code> (manage guild).</li>
+        <li>many utility features (customize, color, some embeds) are marked premium — they still appear in help but may require the server to have access.</li>
+        <li>boosterrole requires the server to be at least premium tier 2 before <code>,br enable</code> works.</li>
+        <li>when writing markdown, keep the <code>$v{key: value}</code> blocks intact. extra spaces inside the value are fine; the key is lowercased.</li>
+        <li>image urls must be direct links ending in jpg/jpeg/png/gif/webp.</li>
+        <li>for welcome embeds use the same markdown; plain text welcomes support the same placeholders without <code>$v</code>.</li>
+        <li>use <code>,help &lt;anything&gt;</code> in discord when the dashboard is not enough — live help mirrors the groups.</li>
+        <li>snipe stores deleted messages per channel; <code>,clearsnipe</code> wipes the buffer for that channel.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    need · what you need · docs
+  </footer>
+</body>
+</html>
